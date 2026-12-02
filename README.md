@@ -1,31 +1,20 @@
-# SMART Patient App
+# SMART Patient App — Nursing Intake Prototype
 
-A patient-facing SMART on FHIR app for GitHub Pages. The patient signs in against the SMART Health IT R4 sandbox. The app builds an International Patient Summary from that record and can create a SMART Health Link for it.
+A static patient-facing SMART on FHIR app for GitHub Pages, with a nursing triage snapshot workflow.
 
-## Files
+## Bring in a patient
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | App home and OAuth redirect target. Shows an International Patient Summary and can create a SMART Health Link. |
-| `launch.html` | Patient standalone launch. Calls `FHIR.oauth2.authorize()`. |
-| `health.html` | Static hosting smoke check. |
-| `.nojekyll` | Serves the files as-is on GitHub Pages. |
-| `README.md` | Publishing instructions and how to sign in. |
+Use either option on the intake page:
 
-## Publish and verify
+- Paste a SMART Health Link or FHIR JSON, or scan a SMART Health Link QR code.
+- Choose **Choose a patient from the original SMART sandbox** to open the existing SMART Health IT R4 standalone launch. The sandbox presents its patient selection flow; after sign-in, the app loads that patient's record into the same triage snapshot.
 
-1. Put these files, including `.nojekyll`, at the root of a GitHub project repository and push them to `main`.
-2. In **Settings → Pages → Build and deployment**, select **Deploy from a branch**, then **main** and **/(root)**. Save.
-3. After deployment, open `launch.html` and sign in as a patient. The app opens `index.html` and shows the summary sections. **Create health link** encrypts the summary, hosts it on the public [SHL demo API](https://api.vaxx.link), and shows a QR code you can scan right away.
+The snapshot highlights allergies and selected risk conditions, lists active MedicationRequest resources for bedside reconciliation, and drafts an editable, copyable SBAR note. Blank input loads sample data.
 
-| Page | Default GitHub Pages URL |
-| --- | --- |
-| App, after sign-in | `https://<owner>.github.io/<repo>/` |
-| Health check | `https://<owner>.github.io/<repo>/health.html` |
-| Patient sign-in | `https://<owner>.github.io/<repo>/launch.html` |
+## Publish with GitHub Pages
 
-These URLs assume a project site with the default domain. A repository named `<owner>.github.io` publishes at `https://<owner>.github.io/`, with the file paths directly under that root. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+In **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, then select **test** and **/(root)** to publish this branch.
 
-## Patient sign-in
+The camera requires permission on a secure origin. SMART Health Link manifest and file hosting must allow browser CORS requests. Browser loaded libraries support QR scanning, JWE decryption, and SMART App Launch.
 
-`launch.html` starts a standalone launch at the [SMART Health IT R4 sandbox](https://launch.smarthealthit.org/). The scope includes `patient/Patient.read` plus the summary resources (AllergyIntolerance, Condition, MedicationRequest, Immunization, Observation). The sandbox does not implement `Patient/$summary`, so `index.html` assembles the [International Patient Summary](https://hl7.org/fhir/uv/ips/) in the browser. **Create health link** encrypts that document and hosts it on the public [SHL demo API](https://api.vaxx.link), then builds a [SMART Health Link](https://hl7.org/fhir/uv/smart-health-cards-and-links/links-specification.html) you can scan in the [viewer](https://viewer.tcpdev.org/). [HL7 SMART App Launch](https://hl7.org/fhir/smart-app-launch/app-launch.html)
+This is an educational prototype, not a clinical decision support system. Verify imported data with the patient and care team before relying on it. Imported records are processed in the browser.
